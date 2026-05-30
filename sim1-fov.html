@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Problem 1 — Guard Field of View</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="sim-page">
+    <header class="sim-topbar">
+      <div>
+        <div class="breadcrumb"><a href="index.html">← All simulations</a></div>
+        <h1>Problem 1 — Security Guard &amp; Field of View</h1>
+      </div>
+      <a href="index.html" class="btn btn-secondary">Hub</a>
+    </header>
+
+    <div class="sim-canvas-wrap" id="canvas-wrap">
+      <canvas id="canvas"></canvas>
+      <span class="present-hint">Intruder is inside the 12 m range — solve for θ to check angular FOV</span>
+    </div>
+
+    <aside class="sim-panel">
+      <div class="problem-nav">
+        <button type="button" class="active" data-scenario="a">Problem 1A</button>
+        <button type="button" data-scenario="b">Problem 1B</button>
+      </div>
+
+      <div class="problem-card" id="problem-text"></div>
+
+      <div class="panel-section">
+        <h3>Given</h3>
+        <div class="given-box" id="given-values"></div>
+      </div>
+
+      <div class="find-box" id="find-prompt"></div>
+
+      <div class="panel-section">
+        <h3>Your work</h3>
+        <p class="formula-ref">
+          <strong>|v|</strong> = √(vx² + vy²) &nbsp;·&nbsp;
+          <strong>f · v</strong> = fx·vx + fy·vy &nbsp;·&nbsp;
+          <strong>cos θ</strong> = (f · v) / (|f||v|)<br>
+          Spotted when <strong>|v| ≤ R</strong> and <strong>θ ≤ α/2</strong>. Here |v| &lt; 12 m already — check the angle.
+        </p>
+        <div class="input-group">
+          <label>θ = ? (degrees, between f and v)</label>
+          <input type="number" id="input-theta" step="0.1" placeholder="Your answer">
+        </div>
+        <div class="input-group">
+          <label>f · v = ?</label>
+          <input type="number" id="input-dot" step="0.01" placeholder="Your answer">
+        </div>
+        <div class="input-group" id="group-visible">
+          <label>Is the intruder spotted? (yes / no)</label>
+          <input type="text" id="input-visible" placeholder="yes or no">
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn" id="btn-check">Check answer</button>
+          <button type="button" class="btn btn-secondary" id="btn-reset">Reset</button>
+        </div>
+        <div id="feedback" class="feedback"></div>
+        <div id="solved-badge" class="solved-badge">✓ Solved — see diagram</div>
+      </div>
+
+      <div class="legend">
+        <span class="legend-item"><span class="legend-swatch" style="background:#3b9eff"></span> f (guard facing)</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#f87171"></span> v (to intruder)</span>
+      </div>
+    </aside>
+  </div>
+  <script type="module" src="js/sim1-fov.js"></script>
+</body>
+</html>

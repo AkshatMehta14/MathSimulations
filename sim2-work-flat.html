@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Problem 2 — Work on Flat Surface</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="sim-page">
+    <header class="sim-topbar">
+      <div>
+        <div class="breadcrumb"><a href="index.html">← All simulations</a></div>
+        <h1>Problem 2 — Pushing a Crate (Flat Floor)</h1>
+      </div>
+      <a href="index.html" class="btn btn-secondary">Hub</a>
+    </header>
+
+    <div class="sim-canvas-wrap">
+      <canvas id="canvas"></canvas>
+      <span class="present-hint">Solve for work — the crate moves when your answer is correct</span>
+    </div>
+
+    <aside class="sim-panel">
+      <div class="problem-card">
+        <span class="problem-label">Problem 2</span>
+        <p class="problem-text">
+          A warehouse worker pushes a 40 kg crate across a smooth concrete floor. They apply a constant force of <em>120 N</em> at an angle of <em>25° below the horizontal</em> (pushing slightly downward into the floor).
+          <br><br>
+          The crate slides straight ahead in a straight line for <em>5 meters</em> along the floor. Assume the displacement vector is horizontal.
+          <br><br>
+          Treat the angle between the force vector <strong>F</strong> and the displacement vector <strong>d</strong> as <em>25°</em>.
+        </p>
+      </div>
+
+      <div class="panel-section">
+        <h3>Given</h3>
+        <div class="given-box">
+          <div class="row"><span class="label">|F|</span><span class="value">120 N</span></div>
+          <div class="row"><span class="label">|d|</span><span class="value">5 m</span></div>
+          <div class="row"><span class="label">θ (angle between F and d)</span><span class="value">25°</span></div>
+          <div class="row"><span class="label">Work W</span><span class="value unknown" id="work-unknown">?</span></div>
+        </div>
+      </div>
+
+      <div class="find-box">
+        Find: the <strong>work</strong> done by the worker on the crate, in <strong>joules (J)</strong>.
+        <p class="formula-ref" style="margin-top:0.6rem">Formula: W = F · d = |F| |d| cos θ</p>
+      </div>
+
+      <div class="panel-section">
+        <h3>Your answer</h3>
+        <div class="input-group">
+          <label>W = ? (joules)</label>
+          <input type="number" id="input-work" step="0.1" placeholder="Your answer">
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn" id="btn-check">Check answer</button>
+          <button type="button" class="btn btn-secondary" id="btn-reset">Reset</button>
+        </div>
+        <div id="feedback" class="feedback"></div>
+        <div id="solved-badge" class="solved-badge">✓ Solved</div>
+      </div>
+
+      <div class="legend">
+        <span class="legend-item"><span class="legend-swatch" style="background:#f87171"></span> F</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#34d399"></span> d</span>
+      </div>
+    </aside>
+  </div>
+  <script type="module" src="js/sim2-work-flat.js"></script>
+</body>
+</html>

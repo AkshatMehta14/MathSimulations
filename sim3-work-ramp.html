@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Problem 3 — Work on Ramp</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="sim-page">
+    <header class="sim-topbar">
+      <div>
+        <div class="breadcrumb"><a href="index.html">← All simulations</a></div>
+        <h1>Problem 3 — Pushing a Crate (Ramp)</h1>
+      </div>
+      <a href="index.html" class="btn btn-secondary">Hub</a>
+    </header>
+
+    <div class="sim-canvas-wrap">
+      <canvas id="canvas"></canvas>
+      <span class="present-hint">All force vectors shown — find work done by the push only</span>
+    </div>
+
+    <aside class="sim-panel">
+      <div class="problem-card">
+        <span class="problem-label">Problem 3</span>
+        <p class="problem-text">
+          A <em>50 kg</em> crate is pushed up a ramp inclined at <em>φ = 20°</em> above the horizontal.
+          Take <em>g = 9.8 m/s²</em>, so the weight is |<strong>W</strong>| = <em>mg = 490 N</em> (straight down).
+          <br><br>
+          The ramp exerts a <strong>normal force</strong> <strong>N</strong> perpendicular to the surface.
+          Kinetic friction with coefficient <em>μ<sub>k</sub> = 0.25</em> acts along the ramp opposite the motion:
+          <strong>f<sub>k</sub></strong> = μ<sub>k</sub> <strong>N</strong>, where <strong>N</strong> = <em>mg cos φ</em>.
+          <br><br>
+          A worker pushes with <em><strong>F</strong> = 200 N</em> <em>parallel to the ramp</em> (up the slope).
+          The crate slides <em><strong>d</strong> = 4 m</em> along the ramp, so the angle between <strong>F</strong> and <strong>d</strong> is <em>0°</em>.
+          <br><br>
+          <em>Note:</em> <strong>N</strong> is perpendicular to <strong>d</strong>, so the normal does <strong>no work</strong>.
+          Friction opposes motion (negative work), but this problem asks for the work done <em>by the push</em>.
+        </p>
+      </div>
+
+      <div class="panel-section">
+        <h3>Given (derived from free-body diagram)</h3>
+        <div class="given-box" id="given-box">
+          <div class="row"><span class="label">m</span><span class="value">50 kg</span></div>
+          <div class="row"><span class="label">g</span><span class="value">9.8 m/s²</span></div>
+          <div class="row"><span class="label">|W| = mg</span><span class="value">490 N</span></div>
+          <div class="row"><span class="label">Ramp φ</span><span class="value">20°</span></div>
+          <div class="row"><span class="label">N = mg cos φ</span><span class="value">≈ 461 N</span></div>
+          <div class="row"><span class="label">μ<sub>k</sub></span><span class="value">0.25</span></div>
+          <div class="row"><span class="label">f<sub>k</sub> = μ<sub>k</sub>N</span><span class="value">≈ 115 N</span></div>
+          <div class="row"><span class="label">|F| (push, up ramp)</span><span class="value">200 N</span></div>
+          <div class="row"><span class="label">|d| (along ramp)</span><span class="value">4 m</span></div>
+          <div class="row"><span class="label">θ (F vs d)</span><span class="value">0°</span></div>
+          <div class="row"><span class="label">Work W (by push)</span><span class="value unknown" id="work-unknown">?</span></div>
+        </div>
+      </div>
+
+      <div class="find-box">
+        Find: the <strong>work done by the push force F</strong> on the crate, in <strong>joules (J)</strong>.
+        <p class="formula-ref" style="margin-top:0.6rem">W = <strong>F · d</strong> = |F||d| cos θ &nbsp; (θ = 0° here)</p>
+      </div>
+
+      <div class="panel-section">
+        <h3>Your answer</h3>
+        <div class="input-group">
+          <label>W = ? (joules)</label>
+          <input type="number" id="input-work" step="0.1" placeholder="Your answer">
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn" id="btn-check">Check answer</button>
+          <button type="button" class="btn btn-secondary" id="btn-reset">Reset</button>
+        </div>
+        <div id="feedback" class="feedback"></div>
+        <div id="solved-badge" class="solved-badge">✓ Solved</div>
+      </div>
+
+      <div class="legend">
+        <span class="legend-item"><span class="legend-swatch" style="background:#f87171"></span> F (push)</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#34d399"></span> d</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#8b9cb3"></span> W (weight)</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#60a5fa"></span> N (normal)</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#fb923c"></span> f<sub>k</sub></span>
+      </div>
+    </aside>
+  </div>
+  <script type="module" src="js/sim3-work-ramp.js"></script>
+</body>
+</html>

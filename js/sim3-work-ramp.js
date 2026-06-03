@@ -251,29 +251,23 @@ document.getElementById("btn-reset").addEventListener("click", () => {
 window.addEventListener("resize", draw);
 draw();
 
-// --- DOM elements ---
-const feedbackFriction = document.getElementById("feedback-friction");
-const feedbackGravity = document.getElementById("feedback-gravity");
-const solvedBadgeFriction = document.getElementById("solved-badge-friction");
-const solvedBadgeGravity = document.getElementById("solved-badge-gravity");
-
 function checkAnswer(val, correct, feedbackEl, solvedEl) {
   if (approxEqual(val, correct, 0.5)) {
-    showFeedback(feedbackEl, "Correct!", "success");
-    solvedEl.style.display = "block";
+    showFeedback(feedbackEl, "correct", "Correct!");
+    solvedEl.classList.add("show");
     return true;
-  } else {
-    const hint = val > correct ? "high" : "low";
-    showFeedback(feedbackEl, `Your answer is too ${hint}. Try again.`, "error");
-    return false;
   }
+
+  const hint = val > correct ? "high" : "low";
+  showFeedback(feedbackEl, "wrong", `Your answer is too ${hint}. Try again.`);
+  return false;
 }
 
 document.getElementById("btn-check-friction").addEventListener("click", () => {
   const input = document.getElementById("input-work-friction");
   const val = parseFloat(input.value);
   if (isNaN(val)) {
-    showFeedback(feedbackFriction, "Please enter a number.", "error");
+    showFeedback(feedbackFriction, "wrong", "Please enter a number.");
     return;
   }
   checkAnswer(val, CORRECT_WORK_FRICTION, feedbackFriction, solvedBadgeFriction);
@@ -283,7 +277,7 @@ document.getElementById("btn-check-gravity").addEventListener("click", () => {
   const input = document.getElementById("input-work-gravity");
   const val = parseFloat(input.value);
   if (isNaN(val)) {
-    showFeedback(feedbackGravity, "Please enter a number.", "error");
+    showFeedback(feedbackGravity, "wrong", "Please enter a number.");
     return;
   }
   checkAnswer(val, CORRECT_WORK_GRAVITY, feedbackGravity, solvedBadgeGravity);
